@@ -12,9 +12,31 @@ it; with this mod:
 - **Zone startup hidden** (optional): a new zone stutters through its first moments (frames of 0.2-0.9 s, with or
   without the mod); the loading screen stays up until it runs smoothly (3 s at most, usually under a second).
 
-Doesn't need FastLoad; works with it.
+A BepInEx 5 plugin for the SoDOff School of Dragons client. It needs no other mod.
 
-## Settings (Mods tab, section Fade)
+## Install
+
+You need the SoDOff School of Dragons client on Windows (or Linux with Wine).
+
+1. **BepInEx 5 (x86)**, if you don't have it yet: download `BepInEx_win_x86_5.4.23.x.zip` from
+   [BepInEx's releases](https://github.com/BepInEx/BepInEx/releases) (the **x86** one: the game is 32-bit) and unzip it
+   into the game's folder, the one with `DOMain.exe` in it. Start the game once and close it: BepInEx makes its
+   folders (`BepInEx/plugins`, `BepInEx/config`).
+   On Linux with Wine, also set the `winhttp` DLL override to "native, builtin" (`winecfg` → Libraries), or BepInEx
+   won't load.
+2. Download **`SceneTransitions-0.1.0.zip`** from this repository's [Releases](../../releases) and unzip it into the
+   game's folder. It holds one file, `BepInEx/plugins/SceneTransitions/SceneTransitions.dll`.
+3. Start the game. To check it loaded: `BepInEx/LogOutput.log` has `Loading [Scene Transitions 0.1.0]`.
+
+**Uninstall**: delete `BepInEx/plugins/SceneTransitions/`. Its settings stay in
+`BepInEx/config/sodmods.scenetransitions.cfg`.
+
+PC only (BepInEx doesn't run on the Android client). Tested on Linux (Wine); not yet on Windows.
+
+## Settings
+
+With [ModSettings](https://github.com/owenpalmer/ModSettings) they're in the Settings window's Mods tab (section
+Fade) and apply at once; without it, edit `BepInEx/config/sodmods.scenetransitions.cfg` while the game is closed.
 
 | Entry | Default | |
 |---|---|---|
@@ -78,6 +100,16 @@ during fades over 33 ms, worst 54 ms; the 420-730 ms frames all on black or the 
 stayed 0.2-0.9 s after the game was ready. The game's own zone startup, fade off: frames of 450-590 ms in the first
 second or two.
 
+## Building
+
+With the .NET SDK (6 or later), against your own game folder:
+
+```bash
+dotnet build -c Release -p:GameDir="C:/Games/School of Dragons" -p:BepInExDir="C:/Games/School of Dragons/BepInEx"
+```
+
+The DLL is `bin/Release/SceneTransitions.dll`.
+
 ## Hot reload
 
 `sod reload SceneTransitions`. The plugin's `Update`/`OnGUI` call whichever build installed last (AppDomain slots);
@@ -85,3 +117,7 @@ the screen copy runs as a coroutine on the plugin. `Install` takes the plugin as
 `Chainloader.PluginInfos[Guid].Instance` isn't set yet (an exception there switches the component off).
 Switching the mod off and on in the Mods tab after a hot reload goes back to the build installed at launch (its
 `OnModEnable` is the launch copy's); `sod restart` installs the latest.
+
+## License
+
+MIT (see `LICENSE`). School of Dragons and its assets belong to their owners; this repository contains none of them.

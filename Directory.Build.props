@@ -1,9 +1,12 @@
 <Project>
-  <!-- Shared build settings for every BepInEx plugin in client-mods/. -->
+  <!-- Build settings. Against your own game: dotnet build -c Release -p:GameDir="<game folder>" -p:BepInExDir="<game folder>/BepInEx"
+       (the game folder has DOMain.exe in it). The defaults are the SoDOff modding workspace's. -->
   <PropertyGroup>
-    <SoDRoot>/mnt/shared/SoDOff</SoDRoot>
-    <GameManaged>$(SoDRoot)/client/School of Dragons/DOMain_Data/Managed</GameManaged>
-    <BepInExCore>$(SoDRoot)/client-dev/School of Dragons/BepInEx/core</BepInExCore>
+    <SoDRoot Condition="'$(SoDRoot)' == ''">/mnt/shared/SoDOff</SoDRoot>
+    <GameDir Condition="'$(GameDir)' == ''">$(SoDRoot)/client/School of Dragons</GameDir>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(SoDRoot)/client-dev/School of Dragons/BepInEx</BepInExDir>
+    <GameManaged>$(GameDir)/DOMain_Data/Managed</GameManaged>
+    <BepInExCore>$(BepInExDir)/core</BepInExCore>
     <!-- Unity 2021.3 Mono runs .NET Framework 4.x assemblies -->
     <TargetFramework>net472</TargetFramework>
     <LangVersion>latest</LangVersion>
