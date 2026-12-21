@@ -83,3 +83,5 @@ second or two.
 `sod reload SceneTransitions`. The plugin's `Update`/`OnGUI` call whichever build installed last (AppDomain slots);
 the screen copy runs as a coroutine on the plugin. `Install` takes the plugin as the coroutine host: in `Awake`,
 `Chainloader.PluginInfos[Guid].Instance` isn't set yet (an exception there switches the component off).
+Switching the mod off and on in the Mods tab after a hot reload goes back to the build installed at launch (its
+`OnModEnable` is the launch copy's); `sod restart` installs the latest.
