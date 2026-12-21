@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SceneTransitions</AssemblyName>
+    <RootNamespace>SoDMods.SceneTransitions</RootNamespace>
+    <Version>0.1.0</Version>
+    <Description>Smoother scene changes: the screen fades to black and back into the loading screen, and again into the new zone</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="UnityEngine.ScreenCaptureModule" HintPath="$(GameManaged)/UnityEngine.ScreenCaptureModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AudioModule" HintPath="$(GameManaged)/UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(GameManaged)/UnityEngine.IMGUIModule.dll" Private="false" />
+  </ItemGroup>
+</Project>
